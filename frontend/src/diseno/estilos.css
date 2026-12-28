@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/outfit";
+
+/* Paleta y contrastes medidos en specs/001-carrera-san-silvestre/research.md, apartado 12. */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-noche: #12234a;
+  --color-noche-alta: #1e3770;
+  --color-nieve: #f7faff;
+  --color-escarcha: #dbe6f5;
+  --color-pizarra: #46547a;
+  --color-rojo: #c8202f;
+  --color-rojo-vivo: #a51824;
+  --color-bengala: #ffc93c;
+  --color-hielo: #bfe3f5;
+  --color-bronce: #e3a77c;
+  --color-prado: #1b6b50;
+  --color-prado-vivo: #13523c;
+
+  --font-titular: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-texto: "Outfit Variable", system-ui, sans-serif;
+
+  --shadow-tarjeta: 0 1px 0 #dbe6f5, 0 10px 30px -18px rgb(18 35 74 / 0.45);
+}
+
+@layer base {
+  body {
+    @apply bg-nieve font-texto text-noche antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-titular font-extrabold tracking-tight text-balance;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-bengala);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--color-noche);
+  }
+  dialog::backdrop {
+    background: rgb(18 35 74 / 0.6);
+  }
+}
+
+@keyframes nevar {
+  to {
+    transform: translate3d(var(--deriva), 105vh, 0);
+  }
+}
+@keyframes chispear {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+@keyframes confeti {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0) rotate(540deg);
+  }
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+
+/* biome-ignore-start lint/complexity/noImportantStyles: debe ganar a las animaciones escritas en cada elemento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* biome-ignore-end lint/complexity/noImportantStyles: fin */

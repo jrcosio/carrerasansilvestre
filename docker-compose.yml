@@ -1,0 +1,64 @@
+name: sansilvestre
+
+x-comun: &comun
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  db:
+    <<: *comun
+    image: postgres:18-alpine
+    # Sin «ports»: solo la aplicación llega a la base de datos.
+    environment:
+      POSTGRES_USER: sansilvestre
+      POSTGRES_DB: sansilvestre
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+    volumes:
+      - datos:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "sansilvestre", "-d", "sansilvestre"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+      start_interval: 1s
+
+  app:
+    <<: *comun
+    build: .
+    image: sansilvestre-app
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgres://sansilvestre:${POSTGRES_PASSWORD}@db:5432/sansilvestre
+      ADMIN_USUARIO: ${ADMIN_USUARIO:-admin}
+      ADMIN_CONTRASENA_INICIAL: ${ADMIN_CONTRASENA_INICIAL:-}
+      # Solo se aceptan direcciones de visitante que vengan de un proxy de esta máquina o de su red privada.
+      PROXIES_DE_CONFIANZA: ${PROXIES_DE_CONFIANZA:-loopback,uniquelocal}
+    ports:
+      - 127.0.0.1:${PUERTO:-3000}:3000
+
+  caddy:
+    <<: *comun
+    profiles: [https]
+    image: caddy:2-alpine
+    depends_on: [app]
+    environment:
+      DOMINIO: ${DOMINIO:-}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificados:/data
+
+volumes:
+  datos:
+  certificados:

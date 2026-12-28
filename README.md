@@ -197,15 +197,15 @@ Las copias no se borran solas y contienen los nombres de los inscritos. Guarda a
 ## Por dentro
 
 ```mermaid
-flowchart LR
-  gestion["<b>Gestión</b><br>guarda primero<br>en el dispositivo"]
-  publico["<b>Público</b><br>clasificación<br>en directo"]
+flowchart TD
+  gestion["<b>Gestión</b><br>guarda primero en el dispositivo"]
+  publico["<b>Público</b><br>clasificación en directo"]
   caddy["<b>Caddy</b><br>HTTPS"]
   app["<b>Aplicación</b><br>Fastify + React"]
   datos[("<b>PostgreSQL</b>")]
 
   gestion <-->|"cambios, al haber red"| caddy
-  caddy -->|"llegadas"| publico
+  publico <-->|"llegadas"| caddy
   caddy <--> app
   app <--> datos
 

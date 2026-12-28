@@ -9,6 +9,7 @@
 .vscode
 .idea
 copias
+docs
 coverage
 e2e
 scripts

@@ -1,0 +1,21 @@
+# Solo la base de datos: la API y la web se ejecutan con `npm run dev`.
+name: sansilvestre-dev
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: sansilvestre
+      POSTGRES_DB: sansilvestre
+      POSTGRES_PASSWORD: desarrollo
+    ports:
+      - 127.0.0.1:5433:5432
+    volumes:
+      - datos:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "sansilvestre", "-d", "sansilvestre"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  datos:

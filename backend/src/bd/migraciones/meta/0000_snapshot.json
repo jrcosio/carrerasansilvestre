@@ -1,0 +1,446 @@
+{
+  "id": "bcc4cba4-67a6-4879-939c-977adef80409",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.administrador": {
+      "name": "administrador",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "usuario": {
+          "name": "usuario",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'admin'"
+        },
+        "contrasena_hash": {
+          "name": "contrasena_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "administrador_unico": {
+          "name": "administrador_unico",
+          "value": "\"administrador\".\"id\" = 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.cambio": {
+      "name": "cambio",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "orden": {
+          "name": "orden",
+          "type": "bigserial",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edicion_id": {
+          "name": "edicion_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dispositivo_id": {
+          "name": "dispositivo_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "datos": {
+          "name": "datos",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hecho_en": {
+          "name": "hecho_en",
+          "type": "timestamp (3) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "recibido_en": {
+          "name": "recibido_en",
+          "type": "timestamp (3) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "motivo": {
+          "name": "motivo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "cambio_conflictos": {
+          "name": "cambio_conflictos",
+          "columns": [
+            {
+              "expression": "edicion_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "orden",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"cambio\".\"estado\" = 'conflicto'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "cambio_edicion_id_edicion_id_fk": {
+          "name": "cambio_edicion_id_edicion_id_fk",
+          "tableFrom": "cambio",
+          "tableTo": "edicion",
+          "columnsFrom": [
+            "edicion_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "cambio_tipo": {
+          "name": "cambio_tipo",
+          "value": "\"cambio\".\"tipo\" in ('participante.crear', 'participante.editar', 'participante.borrar', 'crono.iniciar', 'crono.pausar', 'crono.reiniciar', 'llegada.registrar', 'llegada.borrar')"
+        },
+        "cambio_estado": {
+          "name": "cambio_estado",
+          "value": "(\"cambio\".\"estado\" = 'conflicto' and \"cambio\".\"motivo\" is not null) or (\"cambio\".\"estado\" = 'aplicado' and \"cambio\".\"motivo\" is null) or \"cambio\".\"estado\" = 'descartado'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.edicion": {
+      "name": "edicion",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "anio": {
+          "name": "anio",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha": {
+          "name": "fecha",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'abierta'"
+        },
+        "crono_estado": {
+          "name": "crono_estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'detenido'"
+        },
+        "crono_id": {
+          "name": "crono_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "crono_iniciado_en": {
+          "name": "crono_iniciado_en",
+          "type": "timestamp (3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "crono_acumulado_ms": {
+          "name": "crono_acumulado_ms",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "edicion_anio_unique": {
+          "name": "edicion_anio_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "anio"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "edicion_anio": {
+          "name": "edicion_anio",
+          "value": "\"edicion\".\"anio\" between 2000 and 2100"
+        },
+        "edicion_fecha": {
+          "name": "edicion_fecha",
+          "value": "extract(year from \"edicion\".\"fecha\") = \"edicion\".\"anio\""
+        },
+        "edicion_estado": {
+          "name": "edicion_estado",
+          "value": "\"edicion\".\"estado\" in ('abierta', 'cerrada')"
+        },
+        "edicion_crono": {
+          "name": "edicion_crono",
+          "value": "\"edicion\".\"crono_acumulado_ms\" >= 0 and (\n        (\"edicion\".\"crono_estado\" = 'detenido' and \"edicion\".\"crono_id\" is null and \"edicion\".\"crono_iniciado_en\" is null and \"edicion\".\"crono_acumulado_ms\" = 0)\n        or (\"edicion\".\"crono_estado\" = 'en_marcha' and \"edicion\".\"crono_id\" is not null and \"edicion\".\"crono_iniciado_en\" is not null)\n        or (\"edicion\".\"crono_estado\" = 'pausado' and \"edicion\".\"crono_id\" is not null and \"edicion\".\"crono_iniciado_en\" is null)\n      )"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.llegada": {
+      "name": "llegada",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "participante_id": {
+          "name": "participante_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tiempo_ms": {
+          "name": "tiempo_ms",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "registrada_en": {
+          "name": "registrada_en",
+          "type": "timestamp (3) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "llegada_participante_id_participante_id_fk": {
+          "name": "llegada_participante_id_participante_id_fk",
+          "tableFrom": "llegada",
+          "tableTo": "participante",
+          "columnsFrom": [
+            "participante_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "llegada_participante_id_unique": {
+          "name": "llegada_participante_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "participante_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "llegada_tiempo": {
+          "name": "llegada_tiempo",
+          "value": "\"llegada\".\"tiempo_ms\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.participante": {
+      "name": "participante",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "edicion_id": {
+          "name": "edicion_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dorsal": {
+          "name": "dorsal",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "categoria": {
+          "name": "categoria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "participante_edicion_id_edicion_id_fk": {
+          "name": "participante_edicion_id_edicion_id_fk",
+          "tableFrom": "participante",
+          "tableTo": "edicion",
+          "columnsFrom": [
+            "edicion_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "participante_dorsal_unico": {
+          "name": "participante_dorsal_unico",
+          "nullsNotDistinct": false,
+          "columns": [
+            "edicion_id",
+            "dorsal"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "participante_dorsal": {
+          "name": "participante_dorsal",
+          "value": "\"participante\".\"dorsal\" between 0 and 99999"
+        },
+        "participante_nombre": {
+          "name": "participante_nombre",
+          "value": "char_length(btrim(\"participante\".\"nombre\")) between 1 and 120"
+        },
+        "participante_categoria": {
+          "name": "participante_categoria",
+          "value": "\"participante\".\"categoria\" in ('M', 'F')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.sesion": {
+      "name": "sesion",
+      "schema": "",
+      "columns": {
+        "token_hash": {
+          "name": "token_hash",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "creada_en": {
+          "name": "creada_en",
+          "type": "timestamp (3) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ultimo_uso_en": {
+          "name": "ultimo_uso_en",
+          "type": "timestamp (3) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

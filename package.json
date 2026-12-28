@@ -1,0 +1,40 @@
+{
+  "name": "sansilvestre-purriega",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "docker compose -f docker-compose.dev.yml up -d --wait && concurrently -k -n api,web \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "tipos": "concurrently -g -n shared,backend,frontend,e2e \"tsc -p shared\" \"tsc -p backend\" \"tsc -p frontend\" \"tsc -p e2e\"",
+    "lint": "biome check .",
+    "formato": "biome check --write .",
+    "test": "vitest run",
+    "test:unitarias": "vitest run --project shared --project frontend --project backend-unitarias",
+    "test:integracion": "vitest run --project backend-integracion",
+    "test:e2e": "playwright test -c e2e",
+    "test:despliegue": "DESPLIEGUE=1 playwright test -c e2e",
+    "comprobar": "concurrently -g -n tipos,lint,pruebas,e2e \"npm:tipos\" \"npm:lint\" \"npm:test\" \"npm:test:e2e\"",
+    "carga": "node e2e/carga.ts",
+    "restablecer-contrasena": "node backend/src/cli/restablecer-contrasena.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.65.1",
+    "@testcontainers/postgresql": "12.2.4",
+    "@types/node": "26.6.12",
+    "concurrently": "10.1.0",
+    "playwright-core": "1.65.1",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

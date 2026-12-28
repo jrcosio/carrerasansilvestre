@@ -24,6 +24,10 @@ de Polaciones (Cantabria).
   la carrera.
 - Q: ¿Cuándo es la carrera y cómo llegan los inscritos? → A: El 31 de diciembre. Las inscripciones se
   recogen por teléfono en una lista y se meten en tiempo real ese mismo día, hasta el momento de la salida.
+- Q: ¿Cómo se ven los dorsales? → A: Con tres cifras como mínimo (000, 001, 010, 100). Por dentro siguen siendo
+  números.
+- Q: ¿Qué mascota y qué entidades aparecen? → A: La mascota del cartel oficial. Organizan los ayuntamientos de
+  Polaciones y Tudanca, y colabora la Asociación PeñaSagra.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -258,6 +262,8 @@ inicial.
 - **FR-012**: El administrador MUST poder inscribir a un atleta con dorsal, nombre completo y categoría
   (Masculino o Femenino), sin ningún otro dato.
 - **FR-013**: El dorsal MUST ser un entero igual o mayor que 0 y único dentro de la edición.
+- **FR-044**: Todas las pantallas MUST mostrar el dorsal con tres cifras como mínimo (000, 007, 012, 100). Al
+  teclearlo, MUST valer con o sin ceros delante. El CSV conserva el formato de FR-025.
 - **FR-014**: Tras inscribir, el formulario MUST vaciarse y devolver el cursor a Dorsal. La inscripción
   completa MUST poder hacerse solo con el teclado.
 - **FR-015**: La pantalla de Registro MUST mostrar el total de inscritos y el de cada categoría.
@@ -310,7 +316,9 @@ inicial.
 **Diseño y despliegue**
 
 - **FR-039**: La interfaz MUST tener un estilo moderno, divertido y alegre, con motivos de San Silvestre y del
-  Valle de Polaciones.
+  Valle de Polaciones, y MUST usar la mascota del cartel oficial.
+- **FR-045**: La parte pública MUST mostrar quién organiza la carrera (ayuntamientos de Polaciones y Tudanca, con
+  su escudo) y quién colabora (Asociación PeñaSagra, con su logo).
 - **FR-040**: La interfaz MUST funcionar en móvil, tableta y ordenador. Las pantallas de gestión MUST poder
   leerse a pleno sol y usarse con las manos frías.
 - **FR-041**: El sistema MUST desplegarse con Docker en una máquina virtual con un solo comando tras

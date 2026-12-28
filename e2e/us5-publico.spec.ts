@@ -61,6 +61,7 @@ test('sigue la carrera en directo y consulta otros años desde el móvil', async
   await expect(puestos).toHaveCount(2);
   await expect(visita.locator('[data-testid=puesto][data-posicion="1"]')).toContainText('Eva Peña');
   await expect(visita.locator('[data-testid=puesto][data-posicion="1"]')).toContainText('00:29:10.0');
+  await expect(visita.locator('[data-testid=puesto][data-posicion="1"]')).toContainText('003');
   await visita.getByRole('button', { name: 'Masculina' }).click();
   await expect(puestos).toHaveCount(1);
 
@@ -72,6 +73,22 @@ test('sigue la carrera en directo y consulta otros años desde el móvil', async
   const sobra = await visita.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(sobra).toBeLessThanOrEqual(0);
   await movil.close();
+});
+
+test('muestra la mascota, quién organiza y quién colabora', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('img', { name: 'Mascota de la San Silvestre Purriega' })).toBeVisible();
+  const organizan = page.getByRole('region', { name: 'Organizan' });
+  await expect(organizan).toContainText('Ayuntamiento de Polaciones');
+  await expect(organizan).toContainText('Ayuntamiento de Tudanca');
+  await expect(page.getByRole('region', { name: 'Colabora' })).toContainText('Asociación PeñaSagra');
+  // Las imágenes existen de verdad, no solo su hueco.
+  await page.getByRole('region', { name: 'Colabora' }).scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      page.locator('img').evaluateAll((v) => v.map((i) => (i as HTMLImageElement).naturalWidth > 0)),
+    )
+    .toEqual([true, true, true, true]);
 });
 
 test('explica cuándo no hay llegadas, ni edición, ni ediciones', async ({ page }) => {
@@ -91,8 +108,8 @@ test('sigue mostrando los datos si se corta la red del visitante', async ({ page
   const ana = atleta(1, 'Ana', 'F');
   await enviar(page, id, [inscribir(ana), llega(ana, 1000)]);
   await page.goto('/');
-  await expect(page.getByText('Ana')).toBeVisible();
+  await expect(page.getByTestId('puesto')).toContainText('Ana');
   await context.setOffline(true);
   await expect(page.getByText('Sin conexión')).toBeVisible({ timeout: 10_000 });
-  await expect(page.getByText('Ana')).toBeVisible();
+  await expect(page.getByTestId('puesto')).toContainText('Ana');
 });

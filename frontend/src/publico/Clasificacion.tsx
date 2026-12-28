@@ -1,12 +1,13 @@
 import { clasificar, type Filtro } from '@ssp/shared/clasificacion';
 import { formatearTiempo } from '@ssp/shared/tiempo';
 import { useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import type { ClasificacionPublica } from '../datos/api.ts';
 import { plural } from '../datos/textos.ts';
 import { Dorsal, Vacio } from '../diseno/componentes.tsx';
 import { Confeti } from '../diseno/ilustraciones/Confeti.tsx';
 import { Puesto } from '../diseno/Puesto.tsx';
+import { Pie } from './Pie.tsx';
 import { Portada } from './Portada.tsx';
 import { SelectorAnio } from './SelectorAnio.tsx';
 import { SinDatos } from './SinDatos.tsx';
@@ -37,14 +38,7 @@ export function Clasificacion() {
           <Resultados key={directo.datos.anio} datos={directo.datos} alDia={directo.alDia} />
         )}
       </main>
-      <footer className="border-t-2 border-escarcha py-4 text-center">
-        <Link
-          to="/gestion"
-          className="inline-flex min-h-11 items-center px-4 text-pizarra underline-offset-4 hover:underline"
-        >
-          Organización
-        </Link>
-      </footer>
+      <Pie />
     </div>
   );
 }

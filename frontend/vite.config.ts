@@ -13,7 +13,7 @@ export default defineConfig({
       injectRegister: null,
       registerType: 'prompt',
       workbox: {
-        globPatterns: ['**/*.{html,js,css,svg,png,woff2,webmanifest}'],
+        globPatterns: ['**/*.{html,js,css,svg,png,webp,woff2,webmanifest}'],
         navigateFallback: '/index.html',
         navigateFallbackAllowlist: [/^\/gestion/],
         clientsClaim: true,

@@ -51,7 +51,7 @@ test('avisa de lo que falta y del dorsal repetido', async ({ page }) => {
   await expect(page.getByText('Introduce un dorsal')).toBeVisible();
   await expect(page.getByLabel('Dorsal')).toBeFocused();
   await inscribirConTeclado(page, 12, 'Otra persona', 'f');
-  await expect(page.getByText('El dorsal 12 ya existe')).toBeVisible();
+  await expect(page.getByText('El dorsal 012 ya existe')).toBeVisible();
   await expect(page.getByTestId('total')).toHaveText('1');
 });
 
@@ -65,14 +65,16 @@ test('lista, corrige y borra', async ({ page }) => {
   const filas = page.getByRole('table').getByRole('row');
   await expect(filas).toHaveCount(4);
   await expect(filas.nth(1)).toContainText('Íñigo "El Purriego"; Peña');
+  await expect(filas.nth(1)).toContainText('000');
   await expect(filas.nth(2)).toContainText('Nueve');
   await expect(filas.nth(3)).toContainText('Diez');
 
   await page.getByRole('button', { name: 'Editar a Diez' }).click();
   const dialogo = page.getByRole('dialog');
-  await dialogo.getByLabel('Dorsal').fill('9');
+  await expect(dialogo.getByLabel('Dorsal')).toHaveValue('010');
+  await dialogo.getByLabel('Dorsal').fill('009');
   await dialogo.getByRole('button', { name: 'Guardar' }).click();
-  await expect(page.getByText('El dorsal 9 ya existe')).toBeVisible();
+  await expect(page.getByText('El dorsal 009 ya existe')).toBeVisible();
   await dialogo.getByLabel('Dorsal').fill('1');
   await dialogo.getByLabel('Nombre completo').fill('Uno');
   await dialogo.getByText('Femenino').click();

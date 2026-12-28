@@ -1,6 +1,6 @@
 import { tiempoCrono } from '@ssp/shared/crono';
 import { formatearTiempo } from '@ssp/shared/tiempo';
-import { leerDorsal } from '@ssp/shared/validacion';
+import { formatearDorsal, leerDorsal } from '@ssp/shared/validacion';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import type { Vista } from '../datos/almacen.ts';
 import { almacen, hacer, reloj, sincronizador } from '../datos/gestion.ts';
@@ -49,7 +49,9 @@ export function RegistrarLlegada({ vista }: { vista: Vista }) {
   /** El corredor ya ha cruzado la meta: si no se puede guardar, al menos que se pueda apuntar a mano. */
   function alFallar(fallo: unknown, { dorsal, tiempoMs }: Toma) {
     console.error(fallo);
-    avisarError(`No se ha guardado. Apúntalo: dorsal ${dorsal}, ${formatearTiempo(tiempoMs)}`);
+    avisarError(
+      `No se ha guardado. Apúntalo: dorsal ${formatearDorsal(dorsal)}, ${formatearTiempo(tiempoMs)}`,
+    );
   }
 
   async function guardar(toma: Toma, { forzar = false, yaConsultado = false } = {}) {
@@ -59,8 +61,10 @@ export function RegistrarLlegada({ vista }: { vista: Vista }) {
     const datos = { llegadaId, participanteId: p?.id ?? null, dorsal, cronoId, tiempoMs };
     const r = await hacer(edicionId, { tipo: 'llegada.registrar', datos }, { hechoEn, forzar });
 
-    if (r.hecho) return avisar(`${p?.nombre ?? `Dorsal ${dorsal}`} - ${formatearTiempo(tiempoMs)}`);
-    if (r.motivo === 'llegada_duplicada') return avisarError(`Dorsal ${dorsal} ya registrado`);
+    if (r.hecho)
+      return avisar(`${p?.nombre ?? `Dorsal ${formatearDorsal(dorsal)}`} - ${formatearTiempo(tiempoMs)}`);
+    if (r.motivo === 'llegada_duplicada')
+      return avisarError(`Dorsal ${formatearDorsal(dorsal)} ya registrado`);
     if (r.motivo !== 'dorsal_desconocido') return avisarError('No se ha podido registrar la llegada');
 
     // Puede que otro dispositivo acabe de inscribirlo: se consulta antes de decir que no existe.
@@ -69,7 +73,8 @@ export function RegistrarLlegada({ vista }: { vista: Vista }) {
       await Promise.race([sincronizador.sincronizar(), espera]);
       return guardar(toma, { yaConsultado: true });
     }
-    if (sincronizador.situacion().red === 'conectado') return avisarError(`Dorsal ${dorsal} no existe`);
+    if (sincronizador.situacion().red === 'conectado')
+      return avisarError(`Dorsal ${formatearDorsal(dorsal)} no existe`);
     setDudosas((d) => [...d, toma]);
   }
 
@@ -105,7 +110,7 @@ export function RegistrarLlegada({ vista }: { vista: Vista }) {
         >
           <Dorsal numero={toma.dorsal} />
           <p className="min-w-48 flex-1 font-semibold">
-            El dorsal {toma.dorsal} no está en este dispositivo. Ha llegado en{' '}
+            El dorsal {formatearDorsal(toma.dorsal)} no está en este dispositivo. Ha llegado en{' '}
             {formatearTiempo(toma.tiempoMs)}.
           </p>
           <Boton

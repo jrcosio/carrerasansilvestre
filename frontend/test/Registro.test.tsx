@@ -36,7 +36,7 @@ it('inscribe solo con el teclado y queda listo para el siguiente', async () => {
   expect(dorsal().value).toBe('');
   expect(nombre().value).toBe('');
   expect(document.activeElement).toBe(dorsal());
-  expect(await screen.findByText('Añadido: Íñigo Peña (dorsal 12)')).toBeTruthy();
+  expect(await screen.findByText('Añadido: Íñigo Peña (dorsal 012)')).toBeTruthy();
 
   await usuario.keyboard('0{Tab}Begoña{Tab}f{Enter}');
   await waitFor(() => expect(total()).toBe('2'));
@@ -74,7 +74,7 @@ it('avisa del dorsal repetido y conserva lo escrito', async () => {
   await usuario.keyboard('7{Tab}Ana{Tab}f{Enter}');
   await waitFor(() => expect(total()).toBe('1'));
   await usuario.keyboard('7{Tab}Eva{Tab}f{Enter}');
-  expect(await screen.findByText('El dorsal 7 ya existe')).toBeTruthy();
+  expect(await screen.findByText('El dorsal 007 ya existe')).toBeTruthy();
   expect(nombre().value).toBe('Eva');
   expect(document.activeElement).toBe(dorsal());
   expect(total()).toBe('1');

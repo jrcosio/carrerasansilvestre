@@ -1,6 +1,6 @@
 import type { Participante } from '@ssp/shared/cambios';
 import { porDorsal } from '@ssp/shared/clasificacion';
-import { leerDorsal, NOMBRE_MAXIMO } from '@ssp/shared/validacion';
+import { formatearDorsal, leerDorsal, NOMBRE_MAXIMO } from '@ssp/shared/validacion';
 import { type FormEvent, useState } from 'react';
 import type { Vista } from '../datos/almacen.ts';
 import { hacer } from '../datos/gestion.ts';
@@ -27,7 +27,7 @@ export function Lista({ vista }: { vista: Vista }) {
     const tieneTiempo = vista.llegadas.some((l) => l.participanteId === p.id);
     const seguro = await confirmar({
       titulo: 'Borrar participante',
-      texto: `Se borrará a ${p.nombre} (dorsal ${p.dorsal})${tieneTiempo ? ' y también su tiempo' : ''}.`,
+      texto: `Se borrará a ${p.nombre} (dorsal ${formatearDorsal(p.dorsal)})${tieneTiempo ? ' y también su tiempo' : ''}.`,
       accion: 'Borrar',
     });
     if (!seguro) return;
@@ -118,7 +118,7 @@ function Edicion({
     if (r.hecho) {
       avisar('Actualizado');
       alCerrar();
-    } else if (r.motivo === 'dorsal_duplicado') setError(`El dorsal ${dorsal} ya existe`);
+    } else if (r.motivo === 'dorsal_duplicado') setError(`El dorsal ${formatearDorsal(dorsal)} ya existe`);
     else {
       avisarError('Este participante ya no se puede cambiar');
       alCerrar();
@@ -133,7 +133,7 @@ function Edicion({
           name="dorsal"
           etiqueta="Dorsal"
           inputMode="numeric"
-          defaultValue={participante.dorsal}
+          defaultValue={formatearDorsal(participante.dorsal)}
         />
         <Campo
           id="editar-nombre"

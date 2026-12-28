@@ -110,8 +110,9 @@ Versiones consultadas en los registros de npm y Docker el 2026-12-28.
 ## 12. Dirección de diseño
 
 - **Decision**: «Nochevieja en Polaciones». La portada es una noche de invierno con la silueta de Peña Labra,
-  nieve y chispas de bengala. La mascota es una vaca tudanca con gorro navideño y dorsal. Las llegadas se
-  celebran con una pequeña lluvia de confeti.
+  nieve y chispas de bengala. La mascota es la del cartel oficial, un muñeco
+  de nieve con gorro navideño que corre en albarcas, recortada del propio cartel igual que los escudos. Las
+  llegadas se celebran con una pequeña lluvia de confeti.
 - **Dos ambientes**: la parte pública es nocturna y festiva. La gestión usa la misma identidad sobre fondo
   claro, con texto grande y sin animaciones que distraigan, porque se usa al aire libre.
 - **Paleta y contraste medido**:

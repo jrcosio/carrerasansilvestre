@@ -114,7 +114,7 @@ test('guarda el tiempo de un dorsal que este dispositivo no conoce', async ({ pa
     },
   ]);
   await registrarLlegada(page, 50);
-  await expect(page.getByText('El dorsal 50 no está en este dispositivo')).toBeVisible();
+  await expect(page.getByText('El dorsal 050 no está en este dispositivo')).toBeVisible();
   // El aviso no estorba: se puede registrar a otro corredor antes de decidir.
   await registrarLlegada(page, 1);
   await expect(page.getByRole('table').getByRole('row')).toHaveCount(2);
@@ -200,7 +200,7 @@ test('si el dispositivo no puede guardar una llegada, avisa con el dorsal y el t
     IDBObjectStore.prototype.put = IDBObjectStore.prototype.add;
   });
   await registrarLlegada(page, 7);
-  await expect(page.getByText('No se ha guardado. Apúntalo: dorsal 7, 00:00:00.0')).toBeVisible();
+  await expect(page.getByText('No se ha guardado. Apúntalo: dorsal 007, 00:00:00.0')).toBeVisible();
 });
 
 test('la sesión caducada sin nada pendiente vuelve al acceso y no deja datos', async ({ page, servidor }) => {

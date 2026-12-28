@@ -41,10 +41,11 @@ test('registra llegadas, ordena y no admite repetidos', async ({ page }) => {
     await expect(filas.nth(i + 1)).toContainText(nombre);
   }
 
-  await registrarLlegada(page, 3);
-  await expect(page.getByText('Dorsal 3 ya registrado')).toBeVisible();
+  await page.getByLabel('Dorsal').fill('003');
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Dorsal 003 ya registrado')).toBeVisible();
   await registrarLlegada(page, 99);
-  await expect(page.getByText('Dorsal 99 no existe')).toBeVisible();
+  await expect(page.getByText('Dorsal 099 no existe')).toBeVisible();
   await expect(page.getByLabel('Dorsal')).toHaveValue('');
   await expect(filas).toHaveCount(4);
 });

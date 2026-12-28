@@ -9,7 +9,7 @@ export function PenaLabra() {
         aria-hidden="true"
         viewBox="0 0 1200 420"
         preserveAspectRatio="none"
-        className="absolute right-0 bottom-0 h-[62%] w-full min-w-155 sm:h-[90%]"
+        className="absolute right-0 bottom-0 h-34 w-full min-w-155 sm:h-[90%]"
       >
         <path
           className="fill-noche-alta"
@@ -39,20 +39,14 @@ export function PenaLabra() {
           ))}
         </g>
       </svg>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1200 40"
+        preserveAspectRatio="none"
+        className="absolute inset-x-0 bottom-0 h-5 w-full sm:h-9"
+      >
+        <path className="fill-nieve" d="M0 14Q200-6 430 14T820 12 1200 14V41H0Z" />
+      </svg>
     </div>
-  );
-}
-
-/** El primer plano de nieve, por delante de la mascota. */
-export function Nevada() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 1200 40"
-      preserveAspectRatio="none"
-      className="absolute inset-x-0 bottom-0 h-5 w-full sm:h-9"
-    >
-      <path className="fill-nieve" d="M0 14Q200-6 430 14T820 12 1200 14V41H0Z" />
-    </svg>
   );
 }

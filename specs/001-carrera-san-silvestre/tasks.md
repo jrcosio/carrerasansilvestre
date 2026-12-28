@@ -176,7 +176,7 @@
 ### Implementation for User Story 5
 
 - [X] T062 [US5] Implementar la clasificación pública con memoria por versión en `backend/src/servicios/clasificacion.ts` y `backend/src/rutas/publico.ts`
-- [X] T063 [P] [US5] Dibujar la portada nocturna con Peña Labra, la nieve y la vaca tudanca en `frontend/src/diseno/ilustraciones/`
+- [X] T063 [P] [US5] Dibujar la portada nocturna con Peña Labra, la nieve y la mascota en `frontend/src/diseno/ilustraciones/`
 - [X] T064 [US5] Crear la clasificación por año con General, Masculina y Femenina y actualización automática en `frontend/src/publico/Clasificacion.tsx`
 - [X] T065 [US5] Crear el selector de años y las páginas sin datos en `frontend/src/publico/SelectorAnio.tsx` y `frontend/src/publico/SinDatos.tsx`
 
@@ -239,6 +239,17 @@
 - [X] T082 [P] Reescribir la guía de uso, despliegue y copias en `README.md`
 - [X] T083 Revisar que cada requisito de spec.md tiene su prueba y anotar la correspondencia en `specs/001-carrera-san-silvestre/checklists/cobertura.md`
 - [ ] T084 Ejecutar la validación completa y el ensayo de `specs/001-carrera-san-silvestre/quickstart.md` en el servidor real
+
+---
+
+## Phase 11: Cambios pedidos tras la primera prueba en local
+
+**Purpose**: identidad oficial de la carrera y dorsales con tres cifras
+
+- [X] T085 [P] [US2] Probar y mostrar el dorsal con tres cifras como mínimo, en `shared/src/validacion.ts` y `frontend/src/diseno/componentes.tsx`
+- [X] T086 [US3] Usar ese formato en los avisos, diálogos y conflictos de `frontend/src/gestion/`
+- [X] T087 [P] [US5] Sustituir la mascota por la del cartel oficial en `frontend/src/diseno/Mascota.tsx`
+- [X] T088 [US5] Mostrar organizadores y colaboradores en `frontend/src/publico/Pie.tsx`, con su prueba en `e2e/us5-publico.spec.ts`
 
 ---
 

@@ -2,6 +2,7 @@ import {
   categoria,
   contrasenaNueva,
   dorsal,
+  formatearDorsal,
   leerDorsal,
   nombre,
   nuevaEdicion,
@@ -26,6 +27,19 @@ describe('dorsal', () => {
   it.each(['', '  ', '-3', '1.5', '1e3', 'abc', '100000'])('no lee «%s»', (texto) =>
     expect(leerDorsal(texto)).toBeNull(),
   );
+});
+
+describe('formatearDorsal', () => {
+  it.each([
+    [0, '000'],
+    [7, '007'],
+    [12, '012'],
+    [100, '100'],
+    [1000, '1000'],
+  ])('muestra %i como %s, y se puede volver a teclear', (numero, texto) => {
+    expect(formatearDorsal(numero)).toBe(texto);
+    expect(leerDorsal(texto)).toBe(numero);
+  });
 });
 
 describe('nombre', () => {

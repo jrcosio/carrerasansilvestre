@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Tudanca } from '../diseno/ilustraciones/Tudanca.tsx';
+import { Mascota } from '../diseno/Mascota.tsx';
 import { FormularioAcceso } from './FormularioAcceso.tsx';
 
 export function Acceso({ alEntrar }: { alEntrar: () => void }) {
@@ -7,7 +7,10 @@ export function Acceso({ alEntrar }: { alEntrar: () => void }) {
     <main className="grid min-h-dvh place-items-center bg-noche p-4">
       <title>Entrar · San Silvestre Purriega</title>
       <div className="w-full max-w-md">
-        <Tudanca className="mx-auto -mb-7 w-44" />
+        {/* Asoma por detrás de la ficha. */}
+        <div className="h-44 overflow-hidden">
+          <Mascota className="mx-auto w-52" />
+        </div>
         <div className="relative rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
           <h1 className="mb-6 text-3xl">Gestión de la carrera</h1>
           <FormularioAcceso alEntrar={alEntrar} />

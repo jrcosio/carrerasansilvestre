@@ -1,6 +1,6 @@
 import type { Conflicto, Resolucion } from '@ssp/shared/cambios';
 import { formatearTiempo } from '@ssp/shared/tiempo';
-import { leerDorsal } from '@ssp/shared/validacion';
+import { formatearDorsal, leerDorsal } from '@ssp/shared/validacion';
 import { type FormEvent, type ReactNode, useId, useState } from 'react';
 import type { Vista } from '../datos/almacen.ts';
 import { api } from '../datos/api.ts';
@@ -103,10 +103,10 @@ function explicar(
         };
       }
       return {
-        titulo: `Dos personas con el dorsal ${dorsal}`,
+        titulo: `Dos personas con el dorsal ${formatearDorsal(dorsal)}`,
         detalle: (
           <p>
-            <strong>{nombre}</strong> se guardó con el dorsal {dorsal}, que ya tiene{' '}
+            <strong>{nombre}</strong> se guardó con el dorsal {formatearDorsal(dorsal)}, que ya tiene{' '}
             <strong>{deDorsal(dorsal)?.nombre ?? 'otra persona'}</strong>.
           </p>
         ),
@@ -121,7 +121,7 @@ function explicar(
       if (motivo === 'llegada_duplicada') {
         const guardado = vista.llegadas.find((l) => l.participanteId === p?.id);
         return {
-          titulo: `Dos tiempos para ${p?.nombre ?? `el dorsal ${dorsal}`}`,
+          titulo: `Dos tiempos para ${p?.nombre ?? `el dorsal ${formatearDorsal(dorsal)}`}`,
           detalle: (
             <p>
               Tiene guardado <strong>{guardado && formatearTiempo(guardado.tiempoMs)}</strong> y otro
@@ -141,7 +141,7 @@ function explicar(
           ? formatearTiempo(Date.parse(cambio.hechoEn) - Date.parse(crono.iniciadoEn as string))
           : null;
         return {
-          titulo: `Tiempo de ${p?.nombre ?? `el dorsal ${dorsal}`} con otro crono`,
+          titulo: `Tiempo de ${p?.nombre ?? `el dorsal ${formatearDorsal(dorsal)}`} con otro crono`,
           detalle: (
             <p>
               El dispositivo que lo tomó marcaba <strong>{tiempo}</strong>
@@ -166,7 +166,7 @@ function explicar(
         };
       }
       return {
-        titulo: `Llegada del dorsal ${dorsal}, sin inscribir`,
+        titulo: `Llegada del dorsal ${formatearDorsal(dorsal)}, sin inscribir`,
         detalle: (
           <p>
             Alguien cruzó la meta en <strong>{tiempo}</strong> con un dorsal que no está en la lista. Si lo
@@ -206,9 +206,9 @@ function explicar(
 function describir(c: Conflicto['cambio']): string {
   switch (c.tipo) {
     case 'participante.crear':
-      return `Inscripción de ${c.datos.nombre} con el dorsal ${c.datos.dorsal}`;
+      return `Inscripción de ${c.datos.nombre} con el dorsal ${formatearDorsal(c.datos.dorsal)}`;
     case 'participante.editar':
-      return `Corrección de ${c.datos.nombre} con el dorsal ${c.datos.dorsal}`;
+      return `Corrección de ${c.datos.nombre} con el dorsal ${formatearDorsal(c.datos.dorsal)}`;
     case 'participante.borrar':
       return 'Borrado de un participante';
     case 'crono.iniciar':
@@ -218,7 +218,7 @@ function describir(c: Conflicto['cambio']): string {
     case 'crono.reiniciar':
       return 'Puesta a cero del crono';
     case 'llegada.registrar':
-      return `Llegada del dorsal ${c.datos.dorsal} en ${formatearTiempo(c.datos.tiempoMs)}`;
+      return `Llegada del dorsal ${formatearDorsal(c.datos.dorsal)} en ${formatearTiempo(c.datos.tiempoMs)}`;
     case 'llegada.borrar':
       return 'Borrado de un tiempo';
   }

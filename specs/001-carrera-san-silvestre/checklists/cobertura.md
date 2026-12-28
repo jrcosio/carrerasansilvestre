@@ -52,6 +52,8 @@ Los nombres son los de los ficheros de `shared/test/`, `backend/test/`, `fronten
 | FR-041 | e2e: despliegue (arranca en limpio) |
 | FR-042 | e2e: despliegue (copia y restauración) |
 | FR-043 | backend: contrasena; e2e: despliegue (restablece la contraseña) |
+| FR-044 | shared: validacion; frontend: Registro; e2e: us2-registro, us3-crono, us5-publico |
+| FR-045 | e2e: us5-publico (organizadores, colaborador y mascota) |
 
 ## Criterios de éxito
 

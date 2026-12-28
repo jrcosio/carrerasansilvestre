@@ -1,6 +1,7 @@
 import { clasificar, type Filtro, unirLlegadas } from '@ssp/shared/clasificacion';
 import { generarCsv, nombreCsv } from '@ssp/shared/csv';
 import { formatearTiempo } from '@ssp/shared/tiempo';
+import { formatearDorsal } from '@ssp/shared/validacion';
 import type { Vista } from '../datos/almacen.ts';
 import { hacer } from '../datos/gestion.ts';
 import { avisar, avisarError } from '../diseno/avisos.tsx';
@@ -67,7 +68,7 @@ export function ClasificacionGestion({ vista }: { vista: Vista }) {
           <ul>
             {vista.sinIdentificar.map((s) => (
               <li key={s.cambioId} className="tabular-nums">
-                Dorsal {s.dorsal}: {formatearTiempo(s.tiempoMs)}
+                Dorsal {formatearDorsal(s.dorsal)}: {formatearTiempo(s.tiempoMs)}
               </li>
             ))}
           </ul>

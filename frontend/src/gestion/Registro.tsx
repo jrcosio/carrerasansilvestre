@@ -1,5 +1,5 @@
 import type { Categoria } from '@ssp/shared/cambios';
-import { leerDorsal, NOMBRE_MAXIMO } from '@ssp/shared/validacion';
+import { formatearDorsal, leerDorsal, NOMBRE_MAXIMO } from '@ssp/shared/validacion';
 import { type FormEvent, useRef, useState } from 'react';
 import type { Vista } from '../datos/almacen.ts';
 import { hacer } from '../datos/gestion.ts';
@@ -43,7 +43,7 @@ function Formulario({ vista }: { vista: Vista }) {
       );
     }
     if (vista.participantes.some((p) => p.dorsal === dorsal)) {
-      return falla(`El dorsal ${dorsal} ya existe`, inDorsal);
+      return falla(`El dorsal ${formatearDorsal(dorsal)} ya existe`, inDorsal);
     }
 
     // Se vacía antes de guardar: el siguiente atleta se puede teclear sin esperar.
@@ -54,8 +54,8 @@ function Formulario({ vista }: { vista: Vista }) {
 
     const datos = { participanteId: crypto.randomUUID(), dorsal, nombre, categoria };
     const r = await hacer(vista.edicion.id, { tipo: 'participante.crear', datos });
-    if (r.hecho) avisar(`Añadido: ${nombre} (dorsal ${dorsal})`);
-    else avisarError(`No se ha añadido a ${nombre}: el dorsal ${dorsal} ya existe`);
+    if (r.hecho) avisar(`Añadido: ${nombre} (dorsal ${formatearDorsal(dorsal)})`);
+    else avisarError(`No se ha añadido a ${nombre}: el dorsal ${formatearDorsal(dorsal)} ya existe`);
   }
 
   return (

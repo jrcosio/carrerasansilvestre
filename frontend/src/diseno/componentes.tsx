@@ -1,4 +1,5 @@
 import type { Categoria } from '@ssp/shared/cambios';
+import { formatearDorsal } from '@ssp/shared/validacion';
 import type { ComponentProps, ReactNode } from 'react';
 
 const VARIANTES = {
@@ -113,7 +114,7 @@ export function Dorsal({ numero, grande = false }: { numero: number; grande?: bo
           : 'min-w-12 px-2 pt-2 pb-0.5 text-lg before:top-1 before:left-1 before:size-1 after:top-1 after:right-1 after:size-1'
       }`}
     >
-      {numero}
+      {formatearDorsal(numero)}
     </span>
   );
 }

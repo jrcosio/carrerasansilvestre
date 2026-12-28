@@ -18,6 +18,9 @@ export const nuevaEdicion = z.object({ anio, fecha }).refine((e) => e.fecha.star
   error: 'La fecha debe ser de ese año',
 });
 
+/** El dorsal como se lee en el papel: tres cifras como mínimo. Por dentro sigue siendo un número. */
+export const formatearDorsal = (numero: number) => String(numero).padStart(3, '0');
+
 /** Convierte lo tecleado en un dorsal, o `null` si no lo es. */
 export function leerDorsal(texto: string): number | null {
   const limpio = texto.trim();
